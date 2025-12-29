@@ -1,0 +1,238 @@
+{
+  "timestamp": "2025-12-29T09:26:02.618Z",
+  "totalTests": 12,
+  "passed": 0,
+  "failed": 12,
+  "errors": 12,
+  "successRate": "0.0%",
+  "testCases": [
+    {
+      "name": "Valid Credentials",
+      "email": "wallettest2@yopmail.com",
+      "password": "Test@123",
+      "expectedResult": "success",
+      "description": "Should successfully log in with valid credentials",
+      "result": {
+        "name": "Valid Credentials",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-1-Valid-Credentials-1-loaded.png",
+          "screenshots/test-1-Valid-Credentials-2-filled.png",
+          "screenshots/test-1-Valid-Credentials-3-result.png",
+          "screenshots/test-1-Valid-Credentials-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Invalid Email - Wrong User",
+      "email": "wronguser@yopmail.com",
+      "password": "Test@123",
+      "expectedResult": "error",
+      "description": "Should fail with non-existent email",
+      "result": {
+        "name": "Invalid Email - Wrong User",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-2-Invalid-Email---Wrong-User-1-loaded.png",
+          "screenshots/test-2-Invalid-Email---Wrong-User-2-filled.png",
+          "screenshots/test-2-Invalid-Email---Wrong-User-3-result.png",
+          "screenshots/test-2-Invalid-Email---Wrong-User-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Invalid Password",
+      "email": "wallettest2@yopmail.com",
+      "password": "WrongPassword123!",
+      "expectedResult": "error",
+      "description": "Should fail with incorrect password",
+      "result": {
+        "name": "Invalid Password",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-3-Invalid-Password-1-loaded.png",
+          "screenshots/test-3-Invalid-Password-2-filled.png",
+          "screenshots/test-3-Invalid-Password-3-result.png",
+          "screenshots/test-3-Invalid-Password-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Empty Email",
+      "email": "",
+      "password": "Test@123",
+      "expectedResult": "validation_error",
+      "description": "Should show validation error for empty email",
+      "result": {
+        "name": "Empty Email",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-4-Empty-Email-1-loaded.png",
+          "screenshots/test-4-Empty-Email-2-filled.png",
+          "screenshots/test-4-Empty-Email-3-result.png",
+          "screenshots/test-4-Empty-Email-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Empty Password",
+      "email": "wallettest2@yopmail.com",
+      "password": "",
+      "expectedResult": "validation_error",
+      "description": "Should show validation error for empty password",
+      "result": {
+        "name": "Empty Password",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-5-Empty-Password-1-loaded.png",
+          "screenshots/test-5-Empty-Password-2-filled.png",
+          "screenshots/test-5-Empty-Password-3-result.png",
+          "screenshots/test-5-Empty-Password-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Invalid Email Format",
+      "email": "notanemail",
+      "password": "Test@123",
+      "expectedResult": "validation_error",
+      "description": "Should show validation error for invalid email format",
+      "result": {
+        "name": "Invalid Email Format",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-6-Invalid-Email-Format-1-loaded.png",
+          "screenshots/test-6-Invalid-Email-Format-2-filled.png",
+          "screenshots/test-6-Invalid-Email-Format-3-result.png",
+          "screenshots/test-6-Invalid-Email-Format-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "SQL Injection Attempt",
+      "email": "admin'--",
+      "password": "' OR '1'='1",
+      "expectedResult": "error",
+      "description": "Should safely handle SQL injection attempts",
+      "result": {
+        "name": "SQL Injection Attempt",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-7-SQL-Injection-Attempt-1-loaded.png",
+          "screenshots/test-7-SQL-Injection-Attempt-2-filled.png",
+          "screenshots/test-7-SQL-Injection-Attempt-3-result.png",
+          "screenshots/test-7-SQL-Injection-Attempt-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "XSS Attempt in Email",
+      "email": "<script>alert(\"XSS\")</script>@test.com",
+      "password": "Test@123",
+      "expectedResult": "error",
+      "description": "Should safely handle XSS attempts",
+      "result": {
+        "name": "XSS Attempt in Email",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-8-XSS-Attempt-in-Email-1-loaded.png",
+          "screenshots/test-8-XSS-Attempt-in-Email-2-filled.png",
+          "screenshots/test-8-XSS-Attempt-in-Email-3-result.png",
+          "screenshots/test-8-XSS-Attempt-in-Email-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Very Long Email",
+      "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@test.com",
+      "password": "Test@123",
+      "expectedResult": "error",
+      "description": "Should handle extremely long emails",
+      "result": {
+        "name": "Very Long Email",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-9-Very-Long-Email-1-loaded.png",
+          "screenshots/test-9-Very-Long-Email-2-filled.png",
+          "screenshots/test-9-Very-Long-Email-3-result.png",
+          "screenshots/test-9-Very-Long-Email-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Very Long Password",
+      "email": "wallettest2@yopmail.com",
+      "password": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expectedResult": "error",
+      "description": "Should handle extremely long passwords",
+      "result": {
+        "name": "Very Long Password",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-10-Very-Long-Password-1-loaded.png",
+          "screenshots/test-10-Very-Long-Password-2-filled.png",
+          "screenshots/test-10-Very-Long-Password-3-result.png",
+          "screenshots/test-10-Very-Long-Password-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Special Characters in Password",
+      "email": "wallettest2@yopmail.com",
+      "password": "!@#$%^&*()_+-=[]{}|;:,.<>?",
+      "expectedResult": "error",
+      "description": "Should handle special characters correctly",
+      "result": {
+        "name": "Special Characters in Password",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-11-Special-Characters-in-Password-1-loaded.png",
+          "screenshots/test-11-Special-Characters-in-Password-2-filled.png",
+          "screenshots/test-11-Special-Characters-in-Password-3-result.png",
+          "screenshots/test-11-Special-Characters-in-Password-ERROR.png"
+        ]
+      }
+    },
+    {
+      "name": "Unicode Characters",
+      "email": "test@测试.com",
+      "password": "パスワード123",
+      "expectedResult": "error",
+      "description": "Should handle unicode characters",
+      "result": {
+        "name": "Unicode Characters",
+        "passed": false,
+        "actualResult": "unknown",
+        "error": "Cannot read properties of undefined (reading 'toLowerCase')",
+        "screenshots": [
+          "screenshots/test-12-Unicode-Characters-1-loaded.png",
+          "screenshots/test-12-Unicode-Characters-2-filled.png",
+          "screenshots/test-12-Unicode-Characters-3-result.png",
+          "screenshots/test-12-Unicode-Characters-ERROR.png"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication Test Report - 12/29/2025</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f7fa;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 30px 40px;
+      background: #fafbfc;
+      border-bottom: 1px solid #e1e4e8;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #e1e4e8;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .stat-card .number {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .label {
+      font-size: 14px;
+      color: #6c757d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-card.total .number { color: #667eea; }
+    .stat-card.passed .number { color: #28a745; }
+    .stat-card.failed .number { color: #dc3545; }
+    .stat-card.warning .number { color: #ffc107; }
+    .stat-card.rate .number { color: #17a2b8; }
+
+    .content {
+      padding: 40px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin: 30px 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #667eea;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .test-case {
+      background: #fff;
+      border: 1px solid #e1e4e8;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    .test-case:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .test-case.passed {
+      border-left: 4px solid #28a745;
+    }
+
+    .test-case.failed {
+      border-left: 4px solid #dc3545;
+    }
+
+    .test-case.warning {
+      border-left: 4px solid #ffc107;
+    }
+
+    .test-header {
+      padding: 20px;
+      background: #fafbfc;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .test-header:hover {
+      background: #f6f8fa;
+    }
+
+    .status-icon {
+      font-size: 24px;
+      min-width: 30px;
+    }
+
+    .test-info {
+      flex: 1;
+    }
+
+    .test-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #2c3e50;
+    }
+
+    .test-category {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 10px;
+    }
+
+    .test-category.auth {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+
+    .test-category.post-auth {
+      background: #f3e5f5;
+      color: #7b1fa2;
+    }
+
+    .test-description {
+      font-size: 14px;
+      color: #6c757d;
+      margin-top: 5px;
+    }
+
+    .test-details {
+      padding: 20px;
+      border-top: 1px solid #e1e4e8;
+      display: none;
+    }
+
+    .test-case.expanded .test-details {
+      display: block;
+    }
+
+    .test-case.expanded .expand-icon {
+      transform: rotate(180deg);
+    }
+
+    .expand-icon {
+      font-size: 20px;
+      transition: transform 0.3s;
+      color: #6c757d;
+    }
+
+    .detail-row {
+      margin-bottom: 15px;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 5px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      color: #6c757d;
+      padding: 8px 12px;
+      background: #f8f9fa;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .error-message {
+      background: #fff5f5;
+      color: #c53030;
+      padding: 12px;
+      border-radius: 4px;
+      border-left: 3px solid #dc3545;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .screenshot-card {
+      border: 1px solid #e1e4e8;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .screenshot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+
+    .screenshot-label {
+      padding: 10px;
+      font-size: 12px;
+      color: #6c757d;
+      text-align: center;
+      background: #fafbfc;
+      border-top: 1px solid #e1e4e8;
+    }
+
+    .footer {
+      padding: 30px 40px;
+      text-align: center;
+      background: #fafbfc;
+      border-top: 1px solid #e1e4e8;
+      font-size: 14px;
+      color: #6c757d;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 0 5px;
+    }
+
+    .badge.success {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .badge.danger {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .badge.warning {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    @media (max-width: 768px) {
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .screenshots {
+        grid-template-columns: 1fr;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🧪 Authentication Test Report</h1>
+      <p>Generated on 12/29/2025, 3:23:21 PM</p>
+      <p>develop.stablestakes.com • Vibium Browser Automation</p>
+    </div>
+
+    <div class="summary">
+      <div class="stat-card total">
+        <div class="number">18</div>
+        <div class="label">Total Tests</div>
+      </div>
+      <div class="stat-card passed">
+        <div class="number">12</div>
+        <div class="label">Passed</div>
+      </div>
+      <div class="stat-card passed">
+        <div class="number">0</div>
+        <div class="label">Failed</div>
+      </div>
+      <div class="stat-card warning">
+        <div class="number">6</div>
+        <div class="label">Warnings</div>
+      </div>
+      <div class="stat-card rate">
+        <div class="number">66.7%</div>
+        <div class="label">Success Rate</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h2 class="section-title">📋 Authentication Tests (8)</h2>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                Invalid Email - Wrong User
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-1-Invalid-Email---Wrong-User-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-1-Invalid-Email---Wrong-User-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-1-Invalid-Email---Wrong-User-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-1-Invalid-Email---Wrong-User-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-1-Invalid-Email---Wrong-User-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-1-Invalid-Email---Wrong-User-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-1-Invalid-Email---Wrong-User-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-1-Invalid-Email---Wrong-User-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-1-Invalid-Email---Wrong-User-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                Invalid Password
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-2-Invalid-Password-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-2-Invalid-Password-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-2-Invalid-Password-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-2-Invalid-Password-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-2-Invalid-Password-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-2-Invalid-Password-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-2-Invalid-Password-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-2-Invalid-Password-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-2-Invalid-Password-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                Empty Email
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-3-Empty-Email-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-3-Empty-Email-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-3-Empty-Email-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-3-Empty-Email-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-3-Empty-Email-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-3-Empty-Email-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-3-Empty-Email-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-3-Empty-Email-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-3-Empty-Email-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                Empty Password
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-4-Empty-Password-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-4-Empty-Password-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-4-Empty-Password-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-4-Empty-Password-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-4-Empty-Password-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-4-Empty-Password-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-4-Empty-Password-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-4-Empty-Password-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-4-Empty-Password-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                Invalid Email Format
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-5-Invalid-Email-Format-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-5-Invalid-Email-Format-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-5-Invalid-Email-Format-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-5-Invalid-Email-Format-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-5-Invalid-Email-Format-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-5-Invalid-Email-Format-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-5-Invalid-Email-Format-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-5-Invalid-Email-Format-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-5-Invalid-Email-Format-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                SQL Injection Attempt
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-6-SQL-Injection-Attempt-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-6-SQL-Injection-Attempt-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-6-SQL-Injection-Attempt-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-6-SQL-Injection-Attempt-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-6-SQL-Injection-Attempt-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-6-SQL-Injection-Attempt-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-6-SQL-Injection-Attempt-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-6-SQL-Injection-Attempt-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-6-SQL-Injection-Attempt-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                XSS Attempt in Email
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-7-XSS-Attempt-in-Email-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-7-XSS-Attempt-in-Email-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-7-XSS-Attempt-in-Email-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-7-XSS-Attempt-in-Email-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-7-XSS-Attempt-in-Email-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-7-XSS-Attempt-in-Email-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-7-XSS-Attempt-in-Email-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-7-XSS-Attempt-in-Email-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-7-XSS-Attempt-in-Email-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category auth">AUTH</span>
+                Valid Credentials
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (3)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-8-Valid-Credentials-1-loaded.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-8-Valid-Credentials-1-loaded.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-8-Valid-Credentials-1-loaded.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-8-Valid-Credentials-2-filled.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-8-Valid-Credentials-2-filled.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-8-Valid-Credentials-2-filled.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/auth-test-8-Valid-Credentials-3-result.png" alt="Screenshot" onclick="openLightbox('screenshots/auth-test-8-Valid-Credentials-3-result.png'); event.stopPropagation();">
+                    <div class="screenshot-label">auth-test-8-Valid-Credentials-3-result.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+
+      <h2 class="section-title">🚀 Post-Authentication Tests (10)</h2>
+      
+        <div class="test-case warning" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">⚠️</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 1: Access Lobby and Find Contests
+              </div>
+              <span class="badge warning">CHECK SCREENSHOTS</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-1-Step-1--Access-Lobby-and-Find-Contests-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-1-Step-1--Access-Lobby-and-Find-Contests-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-1-Step-1--Access-Lobby-and-Find-Contests-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-1-Step-1--Access-Lobby-and-Find-Contests-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-1-Step-1--Access-Lobby-and-Find-Contests-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-1-Step-1--Access-Lobby-and-Find-Contests-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 2: Click Enter/Join Contest
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-2-Step-2--Click-Enter-Join-Contest-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-2-Step-2--Click-Enter-Join-Contest-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-2-Step-2--Click-Enter-Join-Contest-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-2-Step-2--Click-Enter-Join-Contest-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-2-Step-2--Click-Enter-Join-Contest-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-2-Step-2--Click-Enter-Join-Contest-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case warning" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">⚠️</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 3: Navigate to Horse Selection
+              </div>
+              <span class="badge warning">CHECK SCREENSHOTS</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-3-Step-3--Navigate-to-Horse-Selection-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-3-Step-3--Navigate-to-Horse-Selection-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-3-Step-3--Navigate-to-Horse-Selection-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-3-Step-3--Navigate-to-Horse-Selection-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-3-Step-3--Navigate-to-Horse-Selection-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-3-Step-3--Navigate-to-Horse-Selection-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 4: Select First Horse
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-4-Step-4--Select-First-Horse-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-4-Step-4--Select-First-Horse-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-4-Step-4--Select-First-Horse-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-4-Step-4--Select-First-Horse-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-4-Step-4--Select-First-Horse-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-4-Step-4--Select-First-Horse-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case warning" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">⚠️</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 5: Select Second Horse
+              </div>
+              <span class="badge warning">CHECK SCREENSHOTS</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-5-Step-5--Select-Second-Horse-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-5-Step-5--Select-Second-Horse-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-5-Step-5--Select-Second-Horse-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-5-Step-5--Select-Second-Horse-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-5-Step-5--Select-Second-Horse-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-5-Step-5--Select-Second-Horse-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 6: Select Third Horse
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-6-Step-6--Select-Third-Horse-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-6-Step-6--Select-Third-Horse-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-6-Step-6--Select-Third-Horse-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-6-Step-6--Select-Third-Horse-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-6-Step-6--Select-Third-Horse-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-6-Step-6--Select-Third-Horse-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case warning" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">⚠️</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 7: Look for Continue/Next Button
+              </div>
+              <span class="badge warning">CHECK SCREENSHOTS</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-7-Step-7--Look-for-Continue-Next-Button-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-7-Step-7--Look-for-Continue-Next-Button-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-7-Step-7--Look-for-Continue-Next-Button-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-7-Step-7--Look-for-Continue-Next-Button-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-7-Step-7--Look-for-Continue-Next-Button-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-7-Step-7--Look-for-Continue-Next-Button-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case warning" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">⚠️</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 8: Review Entry Page
+              </div>
+              <span class="badge warning">CHECK SCREENSHOTS</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-8-Step-8--Review-Entry-Page-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-8-Step-8--Review-Entry-Page-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-8-Step-8--Review-Entry-Page-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-8-Step-8--Review-Entry-Page-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-8-Step-8--Review-Entry-Page-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-8-Step-8--Review-Entry-Page-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case warning" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">⚠️</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 9: Find Submit/Confirm Button
+              </div>
+              <span class="badge warning">CHECK SCREENSHOTS</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-9-Step-9--Find-Submit-Confirm-Button-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-9-Step-9--Find-Submit-Confirm-Button-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-9-Step-9--Find-Submit-Confirm-Button-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-9-Step-9--Find-Submit-Confirm-Button-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-9-Step-9--Find-Submit-Confirm-Button-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-9-Step-9--Find-Submit-Confirm-Button-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="test-case passed" onclick="toggleDetails(this)">
+          <div class="test-header">
+            <div class="status-icon">✅</div>
+            <div class="test-info">
+              <div class="test-name">
+                <span class="test-category post-auth">POST-AUTH</span>
+                Step 10: Verify Complete Flow
+              </div>
+              <span class="badge success">PASSED</span>
+            </div>
+            <div class="expand-icon">▼</div>
+          </div>
+          <div class="test-details">
+            
+            <div class="detail-row">
+              <div class="detail-label">Screenshots (2)</div>
+              <div class="screenshots">
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-10-Step-10--Verify-Complete-Flow-before.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-10-Step-10--Verify-Complete-Flow-before.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-10-Step-10--Verify-Complete-Flow-before.png</div>
+                  </div>
+                
+                  <div class="screenshot-card">
+                    <img src="screenshots/post-auth-10-Step-10--Verify-Complete-Flow-after.png" alt="Screenshot" onclick="openLightbox('screenshots/post-auth-10-Step-10--Verify-Complete-Flow-after.png'); event.stopPropagation();">
+                    <div class="screenshot-label">post-auth-10-Step-10--Verify-Complete-Flow-after.png</div>
+                  </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      
+    </div>
+
+    <div class="footer">
+      <p><strong>Browser Optimization:</strong> ✅ Single browser instance used for all tests</p>
+      <p><strong>Total Screenshots:</strong> 44</p>
+      <p><strong>Framework:</strong> Vibium v0.1.2 • <strong>Test File:</strong> test-auth.js</p>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+    <img id="lightbox-img" src="" alt="Screenshot">
+  </div>
+
+  <script>
+    function toggleDetails(element) {
+      element.classList.toggle('expanded');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox').classList.add('active');
+      document.getElementById('lightbox-img').src = src;
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Expand all tests on page load for easier viewing
+    // window.addEventListener('load', () => {
+    //   document.querySelectorAll('.test-case').forEach(tc => tc.classList.add('expanded'));
+    // });
+  </script>
+</body>
+</html>

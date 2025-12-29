@@ -1,0 +1,188 @@
+{
+  "timestamp": "2025-12-29T10:23:21.308Z",
+  "browserReuseOptimization": true,
+  "totalTests": 18,
+  "authTests": 8,
+  "postAuthTests": 10,
+  "totalScreenshots": 44,
+  "results": [
+    {
+      "category": "auth",
+      "name": "Invalid Email - Wrong User",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-1-Invalid-Email---Wrong-User-1-loaded.png",
+        "screenshots/auth-test-1-Invalid-Email---Wrong-User-2-filled.png",
+        "screenshots/auth-test-1-Invalid-Email---Wrong-User-3-result.png"
+      ]
+    },
+    {
+      "category": "auth",
+      "name": "Invalid Password",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-2-Invalid-Password-1-loaded.png",
+        "screenshots/auth-test-2-Invalid-Password-2-filled.png",
+        "screenshots/auth-test-2-Invalid-Password-3-result.png"
+      ]
+    },
+    {
+      "category": "auth",
+      "name": "Empty Email",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-3-Empty-Email-1-loaded.png",
+        "screenshots/auth-test-3-Empty-Email-2-filled.png",
+        "screenshots/auth-test-3-Empty-Email-3-result.png"
+      ]
+    },
+    {
+      "category": "auth",
+      "name": "Empty Password",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-4-Empty-Password-1-loaded.png",
+        "screenshots/auth-test-4-Empty-Password-2-filled.png",
+        "screenshots/auth-test-4-Empty-Password-3-result.png"
+      ]
+    },
+    {
+      "category": "auth",
+      "name": "Invalid Email Format",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-5-Invalid-Email-Format-1-loaded.png",
+        "screenshots/auth-test-5-Invalid-Email-Format-2-filled.png",
+        "screenshots/auth-test-5-Invalid-Email-Format-3-result.png"
+      ]
+    },
+    {
+      "category": "auth",
+      "name": "SQL Injection Attempt",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-6-SQL-Injection-Attempt-1-loaded.png",
+        "screenshots/auth-test-6-SQL-Injection-Attempt-2-filled.png",
+        "screenshots/auth-test-6-SQL-Injection-Attempt-3-result.png"
+      ]
+    },
+    {
+      "category": "auth",
+      "name": "XSS Attempt in Email",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-7-XSS-Attempt-in-Email-1-loaded.png",
+        "screenshots/auth-test-7-XSS-Attempt-in-Email-2-filled.png",
+        "screenshots/auth-test-7-XSS-Attempt-in-Email-3-result.png"
+      ]
+    },
+    {
+      "category": "auth",
+      "name": "Valid Credentials",
+      "passed": true,
+      "actualResult": "completed",
+      "screenshots": [
+        "screenshots/auth-test-8-Valid-Credentials-1-loaded.png",
+        "screenshots/auth-test-8-Valid-Credentials-2-filled.png",
+        "screenshots/auth-test-8-Valid-Credentials-3-result.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 1: Access Lobby and Find Contests",
+      "passed": false,
+      "screenshots": [
+        "screenshots/post-auth-1-Step-1--Access-Lobby-and-Find-Contests-before.png",
+        "screenshots/post-auth-1-Step-1--Access-Lobby-and-Find-Contests-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 2: Click Enter/Join Contest",
+      "passed": true,
+      "screenshots": [
+        "screenshots/post-auth-2-Step-2--Click-Enter-Join-Contest-before.png",
+        "screenshots/post-auth-2-Step-2--Click-Enter-Join-Contest-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 3: Navigate to Horse Selection",
+      "passed": false,
+      "screenshots": [
+        "screenshots/post-auth-3-Step-3--Navigate-to-Horse-Selection-before.png",
+        "screenshots/post-auth-3-Step-3--Navigate-to-Horse-Selection-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 4: Select First Horse",
+      "passed": true,
+      "screenshots": [
+        "screenshots/post-auth-4-Step-4--Select-First-Horse-before.png",
+        "screenshots/post-auth-4-Step-4--Select-First-Horse-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 5: Select Second Horse",
+      "passed": false,
+      "screenshots": [
+        "screenshots/post-auth-5-Step-5--Select-Second-Horse-before.png",
+        "screenshots/post-auth-5-Step-5--Select-Second-Horse-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 6: Select Third Horse",
+      "passed": true,
+      "screenshots": [
+        "screenshots/post-auth-6-Step-6--Select-Third-Horse-before.png",
+        "screenshots/post-auth-6-Step-6--Select-Third-Horse-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 7: Look for Continue/Next Button",
+      "passed": false,
+      "screenshots": [
+        "screenshots/post-auth-7-Step-7--Look-for-Continue-Next-Button-before.png",
+        "screenshots/post-auth-7-Step-7--Look-for-Continue-Next-Button-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 8: Review Entry Page",
+      "passed": false,
+      "screenshots": [
+        "screenshots/post-auth-8-Step-8--Review-Entry-Page-before.png",
+        "screenshots/post-auth-8-Step-8--Review-Entry-Page-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 9: Find Submit/Confirm Button",
+      "passed": false,
+      "screenshots": [
+        "screenshots/post-auth-9-Step-9--Find-Submit-Confirm-Button-before.png",
+        "screenshots/post-auth-9-Step-9--Find-Submit-Confirm-Button-after.png"
+      ]
+    },
+    {
+      "category": "post-auth",
+      "name": "Step 10: Verify Complete Flow",
+      "passed": true,
+      "screenshots": [
+        "screenshots/post-auth-10-Step-10--Verify-Complete-Flow-before.png",
+        "screenshots/post-auth-10-Step-10--Verify-Complete-Flow-after.png"
+      ]
+    }
+  ]
+}
